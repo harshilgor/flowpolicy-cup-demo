@@ -39,11 +39,17 @@ One step, demos above or below:
 
 ![One-step paths](images/one_step.png)
 
-## What this shows
+## Takeaways
 
-- One big step fails for two reasons: the model averages "above" and "below", and it leaves noise behind.
-- Removing the choice fixes most of the averaging, but not the leftover noise, so the gap at one step remains.
-- With 10 steps the basic model does better, so the extra training is only worth it when steps are expensive.
+**Why can one big step hit the cup?** From pure noise, the model can't tell whether the path should go above or below, so its first guess blends the two and points through the middle. It also leaves noise behind, which makes the path jagged.
+
+**Why do more steps help, and what do they cost?** After each small step the model looks again, so it can settle on one side and clean up the path. The cost is running the network once per step.
+
+**How does the FlowPolicy-style model manage one step?** It is trained so that guesses from different moments on the same path end up in the same place. One big step then lands much closer to where many small ones would.
+
+**When isn't it worth it?** When you can afford more steps. The basic model is better at 10 steps, and with above-only demos it nearly catches up at 2.
+
+**What was surprising?** The gap was expected to mostly disappear with above-only demos. At one step it didn't: cup hits for the basic model fell from 99% to 21%, but 62% of its paths still missed the goal because of leftover noise.
 
 ## Limits
 
